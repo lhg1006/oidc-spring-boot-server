@@ -1,0 +1,15 @@
+# Production Environment Settings
+# Copy this file to application-product.properties and fill in your credentials
+
+# Database credentials
+spring.datasource.username=your_production_db_username
+spring.datasource.password=your_production_secure_password
+
+# OIDC Client Secret
+oidc.client.secret=your_production_client_secret
+
+# Production-specific settings
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
+logging.level.org.springframework.security=WARN
+logging.level.org.springframework.security.oauth2=WARN
