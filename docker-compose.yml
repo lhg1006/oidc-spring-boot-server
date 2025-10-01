@@ -3,13 +3,13 @@ version: '3.8'
 services:
   postgres:
     image: postgres:15
-    container_name: oidc-postgres
+    container_name: oidc-generic-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-oidc_db}
       POSTGRES_USER: ${POSTGRES_USER:-oidc_user}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -17,12 +17,12 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4
-    container_name: oidc-pgadmin
+    container_name: oidc-generic-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     ports:
-      - "8080:80"
+      - "8081:80"
     depends_on:
       - postgres
     networks:
